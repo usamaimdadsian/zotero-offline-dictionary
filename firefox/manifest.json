@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "description": "Offline English dictionary (Open English WordNet, ~147,000 words). Select a word or short phrase on any page — including PDFs — to see its meaning. Modified from WordPop Dictionary by PhD Labors.",
   "author": "Usama Imdad",
-  "homepage_url": "https://github.com/usamaimdadsian/wordpop-dictionary",
+  "homepage_url": "https://github.com/usamaimdadsian/zotero-offline-dictionary",
   "applications": {
     "gecko": {
       "id": "wordpop-mod@usamaimdad",

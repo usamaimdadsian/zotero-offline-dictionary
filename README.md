@@ -26,6 +26,18 @@ internet connection required.
 - Unknown words get a "Look up on Wiktionary" link.
 - Firefox popup supports dark mode.
 
+## Screenshots
+
+**Firefox** — select a word on any page; `wolves` resolves to *wolf*:
+
+| Light | Dark |
+|---|---|
+| ![Firefox popup, light mode](docs/images/firefox-popup-light.png) | ![Firefox popup, dark mode](docs/images/firefox-popup-dark.png) |
+
+**Multi-word phrases** use the dictionary entry when one exists:
+
+![Phrase lookup](docs/images/firefox-popup-phrase.png)
+
 ## Install
 
 ### Zotero (7 – 11)
@@ -76,8 +88,9 @@ startup. (Firefox: not supported yet.)
 ## Build from source
 
 ```sh
-node scripts/build.js        # → dist/wordpop-zotero-*.xpi, dist/wordpop-firefox-*.xpi
-node tests/test-lookup.js    # dictionary lookup test suite
+node scripts/build.js             # → dist/wordpop-zotero-*.xpi, dist/wordpop-firefox-*.xpi
+node tests/test-lookup.js         # dictionary lookup test suite
+node scripts/make-screenshots.js  # regenerate the README screenshots (needs headless Chromium)
 ```
 
 Requires Node.js and the `zip` command. No other dependencies.
@@ -88,8 +101,9 @@ Requires Node.js and the `zip` command. No other dependencies.
 shared/    dict.js (Open English WordNet data) + lookup.js (morphology/lookup)
 zotero/    Zotero plugin (bootstrap.js hooks the reader selection popup)
 firefox/   Firefox WebExtension (manifest V2; content script + background page)
-scripts/   build.js — packages both .xpi files into dist/
+scripts/   build.js (packages) + make-screenshots.js (README images)
 tests/     lookup tests (run with node)
+docs/      README screenshots
 ```
 
 ## License & attribution
@@ -102,5 +116,5 @@ tests/     lookup tests (run with node)
   distributed without a source license; this repository republishes modified
   code for personal/educational use with attribution. If you are the original
   author (or represent them) and have any concern, please
-  [open an issue](https://github.com/usamaimdadsian/wordpop-dictionary/issues)
+  [open an issue](https://github.com/usamaimdadsian/zotero-offline-dictionary/issues)
   and the repository will be adjusted or taken down.
