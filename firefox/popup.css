@@ -1,0 +1,97 @@
+/* WordPop Dictionary (Modified) — popup styles.
+ * Injected into every page via the manifest (content_scripts.css), so no
+ * inline styles are needed and strict-CSP pages are fine.
+ */
+
+.wordpop-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: calc(100vw - 16px);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #202020;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+  user-select: text;
+  cursor: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wordpop-popup {
+    background: #2c2b29;
+    color: #e9e7e4;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .wordpop-link {
+    color: #8ab4f8;
+  }
+}
+
+.wordpop-word {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.wordpop-subword {
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.wordpop-pos {
+  font-style: italic;
+  opacity: 0.65;
+  margin-top: 6px;
+}
+
+.wordpop-senses {
+  margin: 2px 0 0 18px;
+  padding: 0;
+}
+
+.wordpop-senses li {
+  margin: 2px 0;
+}
+
+.wordpop-example {
+  opacity: 0.6;
+  font-size: 11.5px;
+}
+
+.wordpop-missing {
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.wordpop-link {
+  color: #2f6fb5;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.wordpop-foot {
+  margin-top: 8px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(128, 128, 128, 0.4);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.wordpop-foot a {
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

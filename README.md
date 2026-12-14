@@ -1,0 +1,106 @@
+# WordPop Dictionary (Modified)
+
+Offline English dictionary popups for **Zotero** and **Firefox**, powered by
+[Open English WordNet](https://wordnet.rutgers.edu/) (~147,000 words). No
+internet connection required.
+
+> **Modified version / fork.** This is based on
+> [WordPop Dictionary](https://ko-fi.com/phdfuel) by **PhD Labors**, who
+> created the original concept and packaging — all credit goes to them, and
+> the popup footer links to their Ko-fi page. This fork adds a **Firefox
+> version** and fixes several word-lookup gaps (see below).
+
+## What it does
+
+- **Zotero**: highlight text in the PDF/EPUB reader → the definition appears
+  inside the text-selection popup.
+- **Firefox**: select a word or short phrase on any page (including the
+  built-in PDF viewer) → a popup appears next to the selection.
+- Handles word forms automatically: plurals (`dogs`→`dog`, `children`→`child`,
+  `wolves`→`wolf`, `geese`→`goose`), verb forms (`running`→`run`, `went`→`go`),
+  comparatives (`happier`→`happy`), British↔American spellings (`colour`→`color`),
+  and PDF ligatures (`ofﬁce`).
+- Multi-word phrases: uses the dictionary entry when one exists
+  (`climate change`, `artificial intelligence`), otherwise defines the
+  individual words (`machine learning` → *machine* + *learning*).
+- Unknown words get a "Look up on Wiktionary" link.
+- Firefox popup supports dark mode.
+
+## Install
+
+### Zotero (7 – 11)
+
+1. Build (`node scripts/build.js`) or download `wordpop-zotero-*.xpi`.
+2. Zotero → **Tools → Plugins → ⚙️ → Install Plugin From File…** → pick the
+   `.xpi`. (You can also drag the file onto a Zotero window.)
+
+> If you previously installed the original WordPop or an earlier build of this
+> fork, uninstall it first — the plugin IDs differ, so otherwise two popups
+> can appear.
+
+### Firefox
+
+Firefox only allows signed extensions in release builds. Your options:
+
+- **Quick test (any Firefox)**: `about:debugging` → **This Firefox** →
+  **Load Temporary Add-on** → select the `.xpi`. It disappears when Firefox
+  restarts.
+- **Permanent install (release Firefox)**: sign the `.xpi` for free through
+  [addons.mozilla.org/developers](https://addons.mozilla.org/developers/)
+  (choose "On your own" / unlisted distribution — automated signing), then
+  install the signed `.xpi` via `about:addons` → ⚙️ → **Install Add-on From
+  File…**.
+- **Permanent, unsigned (Developer Edition / Nightly / ESR only)**: set
+  `xpinstall.signatures.required` to `false` in `about:config`, then install
+  via `about:addons`.
+
+The dictionary (~13 MB) lives in a single persistent background page shared by
+all tabs, so it is loaded once per browser session (~70 MB RAM) rather than
+once per tab.
+
+## Custom words (Zotero)
+
+Add your own definitions that override the dictionary in
+`<Zotero data directory>/wordpop-words.json`:
+
+```json
+{
+  "ought": "modal verb — used to indicate duty or correctness"
+}
+```
+
+WordNet omits modal auxiliaries (`ought`, `shall`, `should`, `would`,
+`could`), so this is the way to define them. The file loads at plugin
+startup. (Firefox: not supported yet.)
+
+## Build from source
+
+```sh
+node scripts/build.js        # → dist/wordpop-zotero-*.xpi, dist/wordpop-firefox-*.xpi
+node tests/test-lookup.js    # dictionary lookup test suite
+```
+
+Requires Node.js and the `zip` command. No other dependencies.
+
+## Repository layout
+
+```
+shared/    dict.js (Open English WordNet data) + lookup.js (morphology/lookup)
+zotero/    Zotero plugin (bootstrap.js hooks the reader selection popup)
+firefox/   Firefox WebExtension (manifest V2; content script + background page)
+scripts/   build.js — packages both .xpi files into dist/
+tests/     lookup tests (run with node)
+```
+
+## License & attribution
+
+- **Code (this fork's modifications + Firefox port)**: MIT — see
+  [LICENSE](LICENSE), copyright Usama Imdad.
+- **Dictionary data**: Open English WordNet — see
+  [zotero/LICENSE-WordNet.txt](zotero/LICENSE-WordNet.txt).
+- **Original WordPop Dictionary**: by PhD Labors. The original extension was
+  distributed without a source license; this repository republishes modified
+  code for personal/educational use with attribution. If you are the original
+  author (or represent them) and have any concern, please
+  [open an issue](https://github.com/usamaimdadsian/wordpop-dictionary/issues)
+  and the repository will be adjusted or taken down.
