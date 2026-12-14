@@ -20,7 +20,7 @@ function readJson(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 
-function build(target, dirs) {
+function build(target, dirs, extra) {
   const manifest = readJson(path.join(root, dirs[0], "manifest.json"));
   const out = path.join(dist, `wordpop-${target}-${manifest.version}.xpi`);
   const stage = path.join(dist, `stage-${target}`);
@@ -33,10 +33,14 @@ function build(target, dirs) {
     for (const f of fs.readdirSync(path.join(root, dir))) {
       const src = path.join(root, dir, f);
       if (!fs.statSync(src).isFile()) continue;
+      if (extra && extra.skip && extra.skip.includes(f)) continue;
       fs.copyFileSync(src, path.join(stage, f));
       files.push(f);
     }
   }
+  if (extra && extra.generate) extra.generate(stage);
+  files.length = 0;
+  for (const f of fs.readdirSync(stage)) files.push(f);
   files.sort();
 
   fs.rmSync(out, { force: true });
@@ -47,4 +51,18 @@ function build(target, dirs) {
 }
 
 build("zotero", ["zotero", "shared"]);
-build("firefox", ["firefox", "shared"]);
+
+// Firefox: ship the dictionary as a binary data file instead of a 13 MB
+// JS/JSON file — AMO's validator refuses to parse any non-binary file
+// larger than 5 MB (MAX_FILE_SIZE_TO_PARSE_MB), but binary files are not
+// parsed at all. background.js fetches it, decodes UTF-8, JSON.parses it
+// once at startup (same cost as before, done in the shared background page).
+build("firefox", ["firefox", "shared"], {
+  skip: ["dict.js"],
+  generate: (stage) => {
+    const src = fs.readFileSync(path.join(root, "shared", "dict.js"), "utf8");
+    const json = src.slice(src.indexOf("=") + 1).trim().replace(/;$/, "");
+    JSON.parse(json); // sanity check before shipping
+    fs.writeFileSync(path.join(stage, "dict.bin"), Buffer.from(json, "utf8"));
+  },
+});
