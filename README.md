@@ -20,6 +20,10 @@ internet connection required.
   `wolves`→`wolf`, `geese`→`goose`), verb forms (`running`→`run`, `went`→`go`,
   `curtsied`→`curtsy`, `threw`→`throw`), comparatives (`happier`→`happy`),
   British↔American spellings (`colour`→`color`), and PDF ligatures (`ofﬁce`).
+- Also resolves Latin/Greek plurals (`media`→`medium`, `curricula`→`curriculum`,
+  `nuclei`→`nucleus`), accented words (`café`→`cafe`, `naïve`→`naive`,
+  `façade`→`facade`), and modal auxiliaries (`should`, `would`, `could`,
+  `ought`, …) that WordNet omits — these have built-in definitions.
 - Multi-word phrases: uses the dictionary entry when one exists
   (`climate change`, `artificial intelligence`), otherwise defines the
   individual words (`machine learning` → *machine* + *learning*).
@@ -81,9 +85,9 @@ Add your own definitions that override the dictionary in
 }
 ```
 
-WordNet omits modal auxiliaries (`ought`, `shall`, `should`, `would`,
-`could`), so this is the way to define them. The file loads at plugin
-startup. (Firefox: not supported yet.)
+The file loads at plugin startup. (Firefox: not supported yet — but note that
+the modal auxiliaries, WordNet's biggest omission, now have built-in
+definitions and no longer need a custom entry.)
 
 ## Build from source
 

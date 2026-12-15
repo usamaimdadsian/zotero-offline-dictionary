@@ -60,6 +60,35 @@ for (const [w, base] of [["fled","flee"],["curtsied","curtsy"],["died","die"],["
   console.log((ok ? "  " : "FAIL ") + (w + " -> " + base).padEnd(30), ok ? "OK (" + base + ")" : "BAD: " + JSON.stringify(r && r.word));
 }
 
+console.log("\n== modal auxiliaries (built-in; WordNet omits them) ==");
+for (const [w, e] of [["shall","ok"],["should","ok"],["would","ok"],["could","ok"],["ought","ok"],
+  ["may","ok"],["might","ok"],["must","ok"]]) {
+  show(w, lookup.lookup(dict, {}, w), e);
+}
+for (const w of ["should", "ought", "may", "might", "must"]) {
+  const r = lookup.lookup(dict, {}, w);
+  const ok = r && r.senses.length && r.senses[0][1].indexOf("modal verb") === 0;
+  if (!ok) fails++;
+  console.log((ok ? "  " : "FAIL ") + (w + " leads with modal sense").padEnd(30), ok ? "OK" : "BAD: " + JSON.stringify(r && r.senses[0]));
+}
+// custom list still overrides built-ins
+show("custom: should", lookup.lookup(dict, { should: "my own definition" }, "should"), "ok");
+
+console.log("\n== diacritics / ligatures ==");
+for (const [w, e] of [["café","ok"],["naïve","ok"],["résumé","ok"],["résumés","ok"],["fiancée","ok"],
+  ["señor","ok"],["façade","ok"],["æsthetic","ok"]]) {
+  show(w, lookup.lookup(dict, {}, w), e);
+}
+
+console.log("\n== Latin / Greek plurals ==");
+for (const [w, e] of [["media","ok"],["curricula","ok"],["alumni","ok"],["nuclei","ok"],["foci","ok"],
+  ["radii","ok"],["stimuli","ok"],["spectra","ok"],["strata","ok"],["genera","ok"],["corpora","ok"],
+  ["phyla","ok"],["larvae","ok"],["vertebrae","ok"],["antennae","ok"],["ova","ok"],["algae","ok"],
+  ["bacilli","ok"],["indices","ok"],["stigmata","ok"],["neuroses","ok"],["psychoses","ok"],
+  ["diagnoses","ok"],["prognoses","ok"],["symposia","ok"],["millennia","ok"]]) {
+  show(w, lookup.lookup(dict, {}, w), e);
+}
+
 console.log("\n== phrases: in-dict entries ==");
 for (const [w, e] of [["climate change","ok"],["artificial intelligence","ok"],["time series","ok"],
   ["natural language","ok"],["machine learning","ok"]]) { // machine_learning missing -> per-word fallback expected
