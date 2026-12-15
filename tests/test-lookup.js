@@ -33,6 +33,33 @@ for (const [w, e] of [["dogs","ok"],["cats","ok"],["children","ok"],["men","ok"]
   show(w, lookup.lookup(dict, {}, w), e);
 }
 
+console.log("\n== y-verbs: past tense (-ied) and -ing ==");
+for (const [w, e] of [["curtsied","ok"],["cried","ok"],["carried","ok"],["supplied","ok"],["notified","ok"],
+  ["simplified","ok"],["clarified","ok"],["implied","ok"],["ferried","ok"],["tarried","ok"],["panicked","ok"],
+  ["died","ok"],["lied","ok"],["tied","ok"],["curtsying","ok"],["crying","ok"]]) {
+  show(w, lookup.lookup(dict, {}, w), e);
+}
+
+console.log("\n== irregular past tenses / participles ==");
+for (const [w, e] of [["told","ok"],["bled","ok"],["fled","ok"],["threw","ok"],["grew","ok"],["flew","ok"],
+  ["blew","ok"],["stood","ok"],["drank","ok"],["rang","ok"],["swam","ok"],["woke","ok"],["shone","ok"],
+  ["arose","ok"],["sank","ok"],["stank","ok"],["hid","ok"],["froze","ok"],["chose","ok"],["slept","ok"],
+  ["met","ok"],["slid","ok"],["sped","ok"],["spun","ok"],["swung","ok"],["knelt","ok"],["learnt","ok"],
+  ["dreamt","ok"],["spilt","ok"],["leapt","ok"],["wore","ok"],["swore","ok"],["flown","ok"],["swum","ok"],
+  ["stolen","ok"],["ridden","ok"],["eaten","ok"],["gotten","ok"],["overtaken","ok"],["undertaken","ok"],
+  ["withheld","ok"],["beheld","ok"],["sprung","ok"],["stunk","ok"],["shrunk","ok"],["shrank","ok"],
+  ["swollen","ok"],["borne","ok"]]) {
+  show(w, lookup.lookup(dict, {}, w), e);
+}
+
+console.log("\n== irregular resolution targets ==");
+for (const [w, base] of [["fled","flee"],["curtsied","curtsy"],["died","die"],["told","tell"],["rang","ring"]]) {
+  const r = lookup.lookup(dict, {}, w);
+  const ok = r && !r.notFound && r.word === base;
+  if (!ok) fails++;
+  console.log((ok ? "  " : "FAIL ") + (w + " -> " + base).padEnd(30), ok ? "OK (" + base + ")" : "BAD: " + JSON.stringify(r && r.word));
+}
+
 console.log("\n== phrases: in-dict entries ==");
 for (const [w, e] of [["climate change","ok"],["artificial intelligence","ok"],["time series","ok"],
   ["natural language","ok"],["machine learning","ok"]]) { // machine_learning missing -> per-word fallback expected

@@ -7,7 +7,7 @@ var WordPopLookup = (function () {
   var RULES = {
     n: [["ses","s"],["xes","x"],["zes","z"],["ches","ch"],["shes","sh"],["men","man"],
         ["ves","f"],["ves","fe"],["ies","y"],["s",""]],
-    v: [["ies","y"],["es","e"],["es",""],["ed","e"],["ed",""],["ing","e"],["ing",""],["s",""]],
+    v: [["ies","y"],["ied","y"],["es","e"],["es",""],["ed","e"],["ed",""],["ing","e"],["ing",""],["s",""]],
     a: [["ier","y"],["iest","y"],["er",""],["est",""],["er","e"],["est","e"]],
     r: [["ly",""],["ily","y"]]
   };
@@ -17,6 +17,13 @@ var WordPopLookup = (function () {
     took:"take",taken:"take",gave:"give",given:"give",saw:"see",seen:"see",thought:"think",brought:"bring",
     bought:"buy",sought:"seek",taught:"teach",fought:"fight",held:"hold",left:"leave",lost:"lose",led:"lead",
     ran:"run",began:"begin",begun:"begin",wrote:"write",written:"write",spoke:"speak",spoken:"speak",
+    told:"tell",bled:"bleed",fled:"flee",threw:"throw",grew:"grow",flew:"fly",blew:"blow",stood:"stand",
+    drank:"drink",rang:"ring",swam:"swim",woke:"wake",shone:"shine",arose:"arise",sank:"sink",stank:"stink",
+    hid:"hide",froze:"freeze",chose:"choose",slept:"sleep",met:"meet",slid:"slide",sped:"speed",spun:"spin",
+    swung:"swing",knelt:"kneel",learnt:"learn",dreamt:"dream",spilt:"spill",leapt:"leap",wore:"wear",
+    swore:"swear",flown:"fly",swum:"swim",stolen:"steal",ridden:"ride",eaten:"eat",gotten:"get",
+    overtaken:"overtake",undertaken:"undertake",withheld:"withhold",beheld:"behold",sprung:"spring",
+    stunk:"stink",shrunk:"shrink",shrank:"shrink",swollen:"swell",borne:"bear",
     better:"good",best:"good",worse:"bad",worst:"bad",phenomena:"phenomenon",criteria:"criterion",
     analyses:"analysis",theses:"thesis",hypotheses:"hypothesis",crises:"crisis",data:"datum"};
   var STOP = {the:1,a:1,an:1,of:1,in:1,on:1,at:1,to:1,for:1,from:1,by:1,with:1,and:1,or:1,but:1,

@@ -17,9 +17,9 @@ internet connection required.
 - **Firefox**: select a word or short phrase on any page (including the
   built-in PDF viewer) → a popup appears next to the selection.
 - Handles word forms automatically: plurals (`dogs`→`dog`, `children`→`child`,
-  `wolves`→`wolf`, `geese`→`goose`), verb forms (`running`→`run`, `went`→`go`),
-  comparatives (`happier`→`happy`), British↔American spellings (`colour`→`color`),
-  and PDF ligatures (`ofﬁce`).
+  `wolves`→`wolf`, `geese`→`goose`), verb forms (`running`→`run`, `went`→`go`,
+  `curtsied`→`curtsy`, `threw`→`throw`), comparatives (`happier`→`happy`),
+  British↔American spellings (`colour`→`color`), and PDF ligatures (`ofﬁce`).
 - Multi-word phrases: uses the dictionary entry when one exists
   (`climate change`, `artificial intelligence`), otherwise defines the
   individual words (`machine learning` → *machine* + *learning*).
