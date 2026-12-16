@@ -143,9 +143,10 @@
     popup.style.top = Math.round(top) + "px";
   }
 
-  function show(res) {
+  function show(res, rect) {
     hide();
     if (!res) return;
+    lastRect = rect; // hide() cleared it; position() needs the anchor rect
     popup = buildPopup(res);
     document.body.appendChild(popup);
     position();
@@ -157,7 +158,7 @@
     browser.runtime.sendMessage({ type: "wordpop-lookup", text: text })
       .then(function (res) {
         if (shownText !== text) return; // selection changed while we were asking
-        show(res);
+        show(res, rect);
       })
       .catch(function () { shownText = ""; });
   }
