@@ -56,7 +56,11 @@ internet connection required.
 
 ### Firefox
 
-Firefox only allows signed extensions in release builds. Your options:
+**Easiest**: install it from
+[addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/wordpop-offline-dictionary/)
+— it's listed and signed by Mozilla, so it works in regular Firefox.
+
+If you'd rather install from a local build (or the listing isn't available yet):
 
 - **Quick test (any Firefox)**: `about:debugging` → **This Firefox** →
   **Load Temporary Add-on** → select the `.xpi`. It disappears when Firefox
