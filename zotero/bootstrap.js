@@ -1,6 +1,6 @@
 var WordPop = { id: null, dict: null, custom: {}, ns: "http://www.w3.org/1999/xhtml" };
-// Tip jar link (Ko-fi / Buy Me a Coffee). Leave empty to hide the footer.
-var SUPPORT_URL = "https://ko-fi.com/phdfuel";
+// Support page link (Gumroad). Leave empty to hide the footer.
+var SUPPORT_URL = "https://usamaimd.gumroad.com/l/wordpop-support";
 // Zotero caps the text-selection popup at 198px; widen it so definitions have room.
 // Set to "" to keep Zotero's default width.
 var POPUP_MAX_WIDTH = "360px";
@@ -112,8 +112,8 @@ function onPopup(event) {
     }
     if (SUPPORT_URL) {
       var foot = el(doc, "div", "margin-top:6px;padding-top:4px;border-top:1px dashed rgba(128,128,128,.3);font-size:11px;opacity:.65;");
-      var tip = el(doc, "a", "cursor:pointer;color:inherit;text-decoration:underline;", "\u2615 WordPop is free. Fuel a PhD with co-op coffee");
-      tip.setAttribute("title", "Tips buy coffee from worker and farmer co-ops");
+      var tip = el(doc, "a", "cursor:pointer;color:inherit;text-decoration:underline;", "\u2665 WordPop is free. Support this project");
+      tip.setAttribute("title", "Support the development of WordPop Offline Dictionary");
       tip.addEventListener("click", function () { Zotero.launchURL(SUPPORT_URL); });
       foot.appendChild(tip);
       box.appendChild(foot);

@@ -1,4 +1,4 @@
-/* WordPop Dictionary (Modified) — Firefox content script.
+/* WordPop Offline Dictionary — Firefox content script.
  *
  * Watches for text selections, asks the background page for the definition,
  * and shows a popup next to the selection. Styling lives in popup.css
@@ -124,8 +124,8 @@
     }
 
     var foot = el("div", "wordpop-foot");
-    foot.appendChild(link("https://ko-fi.com/phdfuel",
-      "\u2615 WordPop is free. Fuel a PhD with co-op coffee"));
+    foot.appendChild(link("https://usamaimd.gumroad.com/l/wordpop-support",
+      "\u2665 WordPop is free. Support this project"));
     box.appendChild(foot);
     return box;
   }

@@ -60,7 +60,7 @@ function renderWord(res) {
       html += "</ol>";
     });
   }
-  html += `<div class="wordpop-foot"><a href="#">\u2615 WordPop is free. Fuel a PhD with co-op coffee</a></div>`;
+  html += `<div class="wordpop-foot"><a href="#">\u2665 WordPop is free. Support this project</a></div>`;
   return html;
 }
 

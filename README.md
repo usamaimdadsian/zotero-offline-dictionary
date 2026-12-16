@@ -1,14 +1,14 @@
-# WordPop Dictionary (Modified)
+# WordPop Offline Dictionary
 
 Offline English dictionary popups for **Zotero** and **Firefox**, powered by
 [Open English WordNet](https://wordnet.rutgers.edu/) (~147,000 words). No
 internet connection required.
 
 > **Modified version / fork.** This is based on
-> [WordPop Dictionary](https://ko-fi.com/phdfuel) by **PhD Labors**, who
-> created the original concept and packaging — all credit goes to them, and
-> the popup footer links to their Ko-fi page. This fork adds a **Firefox
-> version** and fixes several word-lookup gaps (see below).
+> **WordPop Dictionary** by **PhD Labors**, who created the original concept
+> and packaging — all credit goes to them. This fork adds a **Firefox
+> version**, fixes several word-lookup gaps (see below), and replaces the
+> original funding link with the maintainer's own support page.
 
 ## What it does
 
@@ -109,6 +109,14 @@ scripts/   build.js (packages) + make-screenshots.js (README images)
 tests/     lookup tests (run with node)
 docs/      README screenshots
 ```
+
+## Support
+
+WordPop Offline Dictionary is free and open source. If it saves you time, you
+can help keep it maintained via the maintainer's support page (the link in the
+popup footer). It's pay-what-you-want — every contribution is appreciated:
+
+- **Support page**: https://usamaimd.gumroad.com/l/wordpop-support
 
 ## License & attribution
 

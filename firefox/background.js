@@ -1,4 +1,4 @@
-/* WordPop Dictionary (Modified) — Firefox background page.
+/* WordPop Offline Dictionary — Firefox background page.
  *
  * The dictionary (~13 MB, ~147,000 words) ships as dict.bin (UTF-8 JSON):
  * AMO's validator refuses to parse non-binary files over 5 MB, but binary
