@@ -15,7 +15,7 @@
     }
   },
   "background": {
-    "scripts": ["background.js"]
+    "scripts": ["lookup.js", "background.js"]
   },
   "content_scripts": [
     {

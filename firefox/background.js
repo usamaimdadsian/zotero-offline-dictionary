@@ -5,9 +5,15 @@
  * data files pass untouched. It is fetched once here and kept in this
  * persistent background page, shared by all tabs. Content scripts ask for
  * lookups via runtime messaging.
+ *
+ * lookup.js (which defines WordPopLookup) is loaded BEFORE this script via
+ * background.scripts in manifest.json. We must NOT use importScripts(): on
+ * current Firefox the background scripts run as document-context scripts
+ * (like a web page), not as a worker, so importScripts is undefined and
+ * calling it throws before the listeners below are registered — the whole
+ * add-on then looks dead. Listing the file in background.scripts works on
+ * every Firefox version.
  */
-
-importScripts("lookup.js");
 
 var DICT = null;
 var dictReady = fetch(browser.runtime.getURL("dict.bin"))
