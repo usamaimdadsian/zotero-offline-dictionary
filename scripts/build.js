@@ -28,19 +28,35 @@ function build(target, dirs, extra) {
   fs.rmSync(stage, { recursive: true, force: true });
   fs.mkdirSync(stage, { recursive: true });
 
-  const files = [];
-  for (const dir of dirs) {
-    for (const f of fs.readdirSync(path.join(root, dir))) {
-      const src = path.join(root, dir, f);
-      if (!fs.statSync(src).isFile()) continue;
-      if (extra && extra.skip && extra.skip.includes(f)) continue;
-      fs.copyFileSync(src, path.join(stage, f));
-      files.push(f);
+  // Copy source trees into the stage, recursing into subdirectories (e.g.
+  // firefox/icons/) and keeping the relative layout intact.
+  const skip = (extra && extra.skip) || [];
+  function copyTree(relDir, relOut) {
+    for (const f of fs.readdirSync(path.join(root, relDir))) {
+      const src = path.join(root, relDir, f);
+      const dstRel = relOut ? relOut + "/" + f : f;
+      if (fs.statSync(src).isDirectory()) {
+        copyTree(relDir + "/" + f, dstRel);
+        continue;
+      }
+      if (skip.includes(f)) continue;
+      fs.mkdirSync(path.dirname(path.join(stage, dstRel)), { recursive: true });
+      fs.copyFileSync(src, path.join(stage, dstRel));
     }
   }
+  for (const dir of dirs) copyTree(dir, "");
   if (extra && extra.generate) extra.generate(stage);
-  files.length = 0;
-  for (const f of fs.readdirSync(stage)) files.push(f);
+
+  // Collect what actually ended up in the stage (incl. generated files).
+  const files = [];
+  function collect(rel) {
+    for (const f of fs.readdirSync(path.join(stage, rel))) {
+      const r = rel ? rel + "/" + f : f;
+      if (fs.statSync(path.join(stage, r)).isDirectory()) collect(r);
+      else files.push(r);
+    }
+  }
+  collect("");
   files.sort();
 
   fs.rmSync(out, { force: true });
